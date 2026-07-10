@@ -62,29 +62,11 @@ fun ToggleableFieldList(
                     .padding(16.dp)
             ) {
                 fields.forEachIndexed { index, field ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        FilterChip(
-                            modifier = Modifier.animateContentSize(
-                                animationSpec = tween(durationMillis = 200)
-                            ),
-                            onClick = { onToggle(index, !enabledStates[index]) },
-                            label = {
-                                Text(text = field, color = MaterialTheme.colorScheme.primary)
-                            },
-                            selected = enabledStates[index],
-                            leadingIcon = if (enabledStates[index]) {
-                                {
-                                    Icon(
-                                        imageVector = Icons.Filled.Done,
-                                        contentDescription = field,
-                                        modifier = Modifier.size(FilterChipDefaults.IconSize)
-                                    )
-                                }
-                            } else {
-                                null
-                            },
-                        )
-                    }
+                    FieldToggleRow(
+                        field = field,
+                        enabled = enabledStates[index],
+                        onToggle = { newValue -> onToggle(index, newValue) }
+                    )
                 }
             }
         }
@@ -100,6 +82,37 @@ fun ToggleableFieldList(
                         colors = listOf(Color.Transparent, MaterialTheme.colorScheme.surface)
                     )
                 )
+        )
+    }
+}
+
+@Composable
+private fun FieldToggleRow(
+    field: String,
+    enabled: Boolean,
+    onToggle: (Boolean) -> Unit
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        FilterChip(
+            modifier = Modifier.animateContentSize(
+                animationSpec = tween(durationMillis = 200)
+            ),
+            onClick = { onToggle(!enabled) },
+            label = {
+                Text(text = field, color = MaterialTheme.colorScheme.primary)
+            },
+            selected = enabled,
+            leadingIcon = if (enabled) {
+                {
+                    Icon(
+                        imageVector = Icons.Filled.Done,
+                        contentDescription = field,
+                        modifier = Modifier.size(FilterChipDefaults.IconSize)
+                    )
+                }
+            } else {
+                null
+            },
         )
     }
 }

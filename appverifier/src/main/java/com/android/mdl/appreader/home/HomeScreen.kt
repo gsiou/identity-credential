@@ -64,7 +64,7 @@ fun HomeScreen(
     onRequestOpenId4VPProtocol: (request: RequestingDocumentState) -> Unit,
 ) {
     // Sample list of field names
-    val fieldNames = EUPersonalID.getAvailableAttributes()
+    val fieldNames = remember { EUPersonalID.getAvailableAttributes() }
 
     // State to track which fields are enabled
     val fieldStates = remember { mutableStateListOf(*Array(fieldNames.size) { false }) }
@@ -76,10 +76,6 @@ fun HomeScreen(
         }
         return@derivedStateOf false;
     } };
-
-    LaunchedEffect(fieldStates) {
-
-    }
 
     Scaffold { innerPadding ->
         Box(modifier = modifier.padding(innerPadding)) {
